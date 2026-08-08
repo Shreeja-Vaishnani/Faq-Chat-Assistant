@@ -1,0 +1,27 @@
+# Virtual environments
+.venv/
+.venv-1/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables (API keys, secrets)
+.env
+.env.local
+*.env
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NLTK downloaded data (optional, re-downloads automatically)
+nltk_data/
