@@ -1,6 +1,7 @@
 # Virtual environments
 .venv/
 .venv-1/
+.venv-local/
 venv/
 env/
 
@@ -25,3 +26,7 @@ Thumbs.db
 
 # NLTK downloaded data (optional, re-downloads automatically)
 nltk_data/
+faq_search_history.json
+
+# gstack (global install)
+.amazonq/rules/gstack.md

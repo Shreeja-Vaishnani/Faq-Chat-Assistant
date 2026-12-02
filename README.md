@@ -1,105 +1,68 @@
-# 💬 FAQ Chat Assistant
+# FAQ Chat Assistant
 
-> An intelligent FAQ chatbot built with Python, Streamlit, and TF-IDF similarity matching — designed as a professional internship project.
+A Streamlit FAQ chatbot that finds relevant answers using TF-IDF and cosine similarity. It explains its matches and abstains when a question is outside the FAQ knowledge base.
 
-![Python](https://img.shields.io/badge/Python-3.9+-blue?style=for-the-badge&logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.56+-red?style=for-the-badge&logo=streamlit)
-![NLP](https://img.shields.io/badge/NLP-TF--IDF-purple?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+## Features
 
----
+- Natural-language question matching across FAQ categories
+- Match scores, top candidate answers, and an explanation of the NLP pipeline
+- A configurable similarity threshold for out-of-scope questions
+- Separate FAQ search, chat feedback, and conversation controls
+- Session statistics and transcript/CSV exports
+- Persistent local search history with replay and individual deletion
+- Runs locally without external APIs
 
-## 🖼️ Preview
+## Requirements
 
-> Run locally and open `http://localhost:8501` to see the full UI.
+- Python 3.9 or newer
+- pip
 
----
+## Run locally
 
-## ✨ Features
+1. Clone the repository and enter its folder:
 
-- 🔍 **TF-IDF Similarity Matching** — finds the best FAQ answer using bigram TF-IDF + cosine similarity
-- 💬 **40+ FAQs** across 6 categories
-- 🎨 **Professional Purple UI** — built with custom CSS in Streamlit
-- 📊 **Confidence Score** — shows how confident the bot is in each answer
-- 🏷️ **Category Badges** — Technical & Non-Technical grouping
-- ⚠️ **Invalid Question Detection** — prompts user with helpful suggestions
-- 💡 **Suggested Questions** — clickable quick-start prompts
-- 📈 **Live Stats** — FAQs loaded, questions asked, topics covered
-- 🧹 **Clear Chat** — reset conversation anytime
+   ```powershell
+   git clone https://github.com/Shreeja-Vaishnani/Faq-Chat-Assistant.git
+   cd Faq-Chat-Assistant
+   ```
 
----
+2. Create and activate a virtual environment:
 
-## 📂 Categories
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
 
-| Category | Type |
+   On macOS or Linux, activate it with `source .venv/bin/activate`.
+
+3. Install dependencies and start the app:
+
+   ```powershell
+   python -m pip install -r requirements.txt
+   streamlit run faq_chatbot.py
+   ```
+
+4. Open the local URL printed by Streamlit (usually <http://localhost:8501>).
+
+## Run tests
+
+```powershell
+python -m unittest test_faq_chatbot.py
+```
+
+## How matching works
+
+The app normalizes each question, builds unigram and bigram TF-IDF features, and ranks FAQ questions by cosine similarity. It returns the best answer only when the score meets the configured threshold; otherwise, it prompts the user to try a question covered by the FAQ. The match score is a lexical similarity measure, not a probability.
+
+## Privacy and local data
+
+The app does not call external APIs. Search history is saved to `faq_search_history.json` beside the application by default; that file is excluded from Git. Set `FAQ_ASSISTANT_SEARCH_HISTORY_FILE` to use a different local file path. Chat messages are held in the Streamlit session.
+
+## Project files
+
+| File | Purpose |
 |---|---|
-| 🔐 Authentication | Technical |
-| 📦 Order Tracking | Technical |
-| 💳 Payment Error | Technical |
-| 👤 Account Management | Non-Technical |
-| 🚚 Shipping | Non-Technical |
-| ↩️ Returns & Support | Non-Technical |
-
----
-
-## 🚀 Getting Started
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/<your-username>/faq-chat-assistant.git
-cd faq-chat-assistant
-```
-
-### 2. Install dependencies
-```bash
-pip install nltk scikit-learn streamlit
-```
-
-### 3. Run the app
-```bash
-streamlit run faq_chatbot.py
-```
-
-Open your browser at **http://localhost:8501**
-
----
-
-## 🛠️ Tech Stack
-
-| Tool | Purpose |
-|---|---|
-| Python 3.9+ | Core language |
-| Streamlit | Web UI framework |
-| scikit-learn | TF-IDF vectorizer & cosine similarity |
-| NLTK | Tokenization & stopword removal |
-
----
-
-## 📁 Project Structure
-
-```
-faq-chat-assistant/
-├── faq_chatbot.py   # Main application
-├── README.md        # Project documentation
-└── .gitignore       # Ignored files
-```
-
----
-
-## 🔒 Security Notes
-
-- This project uses **no external APIs** and **no API keys**
-- All processing is done **locally** on your machine
-- No user data is stored or transmitted
-
----
-
-## 👨‍💻 Author
-
-Built with ❤️ as an internship project.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
+| `faq_chatbot.py` | Streamlit app, FAQ data, and matching logic |
+| `requirements.txt` | Python package dependencies |
+| `test_faq_chatbot.py` | Automated tests |
+| `.gitignore` | Excludes local environments, caches, and search history |
